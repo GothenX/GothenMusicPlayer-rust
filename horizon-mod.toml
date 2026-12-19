@@ -7,7 +7,7 @@ license = "MIT"
 credits = "A Rust rewrite of the author's own Java mod, Gothen Music Player."
 api = "0.2"
 side = "client"
-capabilities = []
+capabilities = ["registries"]
 
 [native]
 game = "26.3"
