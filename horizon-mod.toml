@@ -1,0 +1,14 @@
+id = "gmp"
+name = "Gothen Music Player"
+version = "0.3.0"
+description = "游戏内音乐播放器：本地/在线曲库、歌单、10 段均衡与音效、封面、灵动岛、歌词与五套主题。"
+authors = ["Gothen"]
+api = "0.2"
+side = "client"
+
+[native]
+game = "26.3"
+horizon = "5633501b7c9b584bd5dcebc0ee4b317cf0fcbfd2"
+mixins = "ddd9700b21997c95d95ac6ee5ecafe3830cf622a"
+# 在线直链播放（gmp/online.json）需要抓 HTTP；安装时会提示这个权限。
+http = true
