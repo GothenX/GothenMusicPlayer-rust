@@ -4,7 +4,7 @@ GMP 的 Horizon（Minecraft Java 26.3 的 Rust 重写版）原生客户端模组
 
 - 模组 ID：`gmp` · 版本：`0.3.0` · 侧：客户端 · 类型：原生（Rust）
 - 固定构建：`horizon = 5633501b7c9b584bd5dcebc0ee4b317cf0fcbfd2`（`26.3`），`mixins = ddd9700b21997c95d95ac6ee5ecafe3830cf622a`
-- 依赖的 Horizon 能力：`open_audio_stream`（PCM 推流进游戏混音器）、`create/update/free_dynamic_texture`（播放器封面 + 封面墙每格一张）、`DrawContext::sprite`、`mod_screen_*`、`gui_render_post`、`screen_render_post`、`screen_*` 输入钩子、`submit_custom_geometry` + `WorldDrawContext::text`（3D 世界歌词）、`ClientHost::camera`、`http_get`（在线直链，需 `[native] http = true`）
+- 依赖的 Horizon 能力：`open_audio_stream`（PCM 推流进游戏混音器）、`create/update/free_dynamic_texture`（播放器封面 + 封面墙每格一张）、`DrawContext::sprite`、`mod_screen_*`、`gui_render_post`、`screen_render_post`、`screen_*` 输入钩子、`submit_custom_geometry` + `WorldDrawContext::text`（3D 世界歌词）、`ClientHost::camera`
 
 ## 安装
 
@@ -12,7 +12,7 @@ GMP 的 Horizon（Minecraft Java 26.3 的 Rust 重写版）原生客户端模组
 2. 该实例需要允许原生代码（启动参数 `--trust-native-code`，之后可在 **设置 > 存储** 里撤销）。
 3. 首次安装启动器会用固定 commit 的 SDK 在本机编译；编译产物缓存在实例里，之后启动不再编译。
 4. 需要 2026-12 之后带有 `ClientHost::open_audio_stream` 与动态纹理接口的客户端与 SDK（官方滚动 `nightly` 发布；旧标签 `sdk-7ec3f5b4…` 没有音频流 API，装上去面板能开但没有声音）。
-5. 本模组声明了 `http` 原生权限（用于在线直链播放）；只用本地曲库也建议保留，关掉后在线曲目会报「需要开 HTTP 权限」。
+5. **这个版本不带 `http` 原生权限。** 当前注册表审核用的引擎版本还不认识 `[native] http` 字段（会把清单判为非法），所以为了能上架，清单里没有它。后果只有一个：`gmp/online.json` 里的在线直链在注册表版本里用不了，点了会提示需要 HTTP 权限；本地曲库、音效链、3D 歌词、封面墙全部不受影响。等注册表引擎跟进，再加回来。
 
 自己编译/校验（有 Rust 工具链时）：
 
@@ -39,7 +39,7 @@ cargo horizon-mod build          # 产出可安装的 .hmod
 - 两层目录作为歌单分组；放歌后 5 分钟内自动重扫，或重开游戏。
 - 封面自动从文件内嵌图里取（ID3v2 `APIC`、FLAC `PICTURE`、OGG `METADATA_BLOCK_PICTURE`，PNG/JPEG），缩到 64×64 上传成动态纹理；没有内嵌图就显示首字方块，不报错。
 
-## 在线直链（可选）
+## 在线直链（可选，注册表版本不可用）
 
 `<实例>/gmp/online.json`，数组，元素可以是字符串（纯 URL）或对象：
 
